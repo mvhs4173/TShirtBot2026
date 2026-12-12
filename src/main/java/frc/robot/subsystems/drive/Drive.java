@@ -152,12 +152,6 @@ public class Drive extends SubsystemBase {
 
   @Override
   public void periodic() {
-<<<<<<< HEAD
-    SmartDashboard.putNumber("Front Left Angle", modules[0].getAngle().getDegrees());
-    SmartDashboard.putNumber("Front Right Angle", modules[0].getAngle().getDegrees());
-    SmartDashboard.putNumber("Back Left Angle", modules[0].getAngle().getDegrees());
-    SmartDashboard.putNumber("Back Right Angle", modules[0].getAngle().getDegrees());
-=======
 
     SmartDashboard.putNumber("Drive Front Left Current", modules[0].getCurrentDrawDrive());
     SmartDashboard.putNumber("Drive Front Right Current", modules[1].getCurrentDrawDrive());
@@ -168,7 +162,6 @@ public class Drive extends SubsystemBase {
     SmartDashboard.putNumber("Steer Front Right Current", modules[1].getCurrentDrawSteer());
     SmartDashboard.putNumber("Steer Back Left Current", modules[2].getCurrentDrawSteer());
     SmartDashboard.putNumber("Steer Back Right Current", modules[3].getCurrentDrawSteer());
->>>>>>> 360ffd0acb76d85376f218311ec4462d834bc1f2
 
     odometryLock.lock(); // Prevents odometry updates while reading data
     gyroIO.updateInputs(gyroInputs);
