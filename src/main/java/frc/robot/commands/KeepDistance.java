@@ -45,10 +45,11 @@ public class KeepDistance extends Command {
   public void execute() {
     m_error = m_distanceSupplier.getAsDouble() - m_targetDistance;
     m_requestedSpeed_m_per_s = m_kP * m_error;
-    Logger.recordOutput("Distance Error", m_error);
-    Logger.recordOutput("Requested Speed (unclamped)", m_requestedSpeed_m_per_s);
+    Logger.recordOutput("KeepDistance/Error", m_error);
+    Logger.recordOutput("KeepDistance/Requested Speed (unclamped)", m_requestedSpeed_m_per_s);
     m_requestedSpeed_m_per_s = MathUtil.clamp(m_requestedSpeed_m_per_s, -m_maxSpeed, m_maxSpeed);
-    Logger.recordOutput("Requested Speed (clamped)", m_requestedSpeed_m_per_s);
+    Logger.recordOutput("KeepDistance/Requested Speed (clamped)", m_requestedSpeed_m_per_s);
+    System.out.println(m_requestedSpeed_m_per_s);
     m_drive.runVelocity(new ChassisSpeeds(-m_requestedSpeed_m_per_s, 0.0, 0.0));
   }
 
