@@ -17,6 +17,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.KeepDistance;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.DistanceMeter;
 import frc.robot.subsystems.drive.Drive;
@@ -172,6 +173,16 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    return autoChooser.get();
+    // return autoChooser.get();
+    return new KeepDistance(
+        640.0,
+        () -> {
+          return m_DistanceMeter.getLastDistance_mm();
+        },
+        drive,
+        1.0, // max of absolute speed in m/s
+        .040); // i.e., if 1 mm from target, set speed to that many m/s
+    // For bare drive train of this robot kP = 0.040 works well (small overshoot
+    // and recovery.  0.080 is too big (oscillations around set point never calm down)
   }
 }
